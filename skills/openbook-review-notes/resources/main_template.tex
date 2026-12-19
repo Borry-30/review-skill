@@ -1,0 +1,98 @@
+\documentclass[lang=cn,10pt,color=blue,toc=twocol,titlestyle=hang]{elegantbook}
+
+% --- 封面与文档元信息（按实际课程替换） ---
+\title{<课程名称>}
+\subtitle{开卷考试系统复习讲义与模拟题精解}
+\author{课程复习整理（依据课件与历年真题）}
+\institute{<学校/学院名称>}
+\date{<年月>}
+\version{1.0}
+\bioinfo{考试形式}{开卷笔试（简答与论述题）}
+\extrainfo{紧扣考点 · 对比清晰 · 结构化速查 · 考场直答}
+
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+\setcounter{tocdepth}{2}
+
+% --- 表格与排版辅助宏包（避免与 elegantbook 冲突） ---
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{colortbl}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4pt}
+\sloppy
+
+% 重定义 introduction 环境以支持自然段落（保留 ElegantBook 原生标题栏样式）
+\renewenvironment{introduction}[1][\introductionname]{%
+  \begin{tcolorbox}[introductionsty,title={#1}]\small\noindent}{%
+  \end{tcolorbox}}
+
+% 考场速答/高频考点标签命令
+\newcommand{\examtag}[1]{\textcolor{main}{\textbf{【#1】}}}
+\newcommand{\kw}[1]{\textbf{#1}}
+
+% 橙色：通用答题模板 / 高频必背框
+\newtcolorbox{exambox}[1][]{
+  enhanced,
+  breakable,
+  colback=second!4,
+  colframe=second!75!black,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  arc=2pt,
+  boxrule=0.6pt,
+  before skip=6pt,after skip=6pt
+}
+
+% 蓝灰：第 0 章历年真题参考答案框
+\newtcolorbox{pastexambox}[1][]{
+  enhanced,
+  breakable,
+  pad at break=3pt,
+  colback=structurecolor!3,
+  colframe=structurecolor!70!black,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=4.5pt,bottom=4.5pt,
+  arc=2pt,
+  boxrule=0.5pt,
+  before skip=4pt,after skip=7pt
+}
+
+% 绿色：终章仿真模拟题参考答案框
+\newtcolorbox{answerbox}[1][]{
+  enhanced,
+  breakable,
+  pad at break=3pt,
+  colback=main!4,
+  colframe=main!70!black,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=3.5pt,bottom=3.5pt,
+  arc=2pt,
+  boxrule=0.5pt,
+  before skip=3pt,after skip=5pt
+}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{-1}
+
+\input{chapters/ch00_guide}
+\input{chapters/ch01_example}
+% ... 按课程章节继续添加 ...
+\input{chapters/ch_mock_exam}
+
+\end{document}
